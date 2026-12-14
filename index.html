@@ -135,6 +135,12 @@
     .wip li { padding: 12px 0; border-bottom: 1px solid var(--line); }
     .wip li:last-child { border-bottom: 0; }
     .wip span { display: block; color: var(--muted); font-size: 15px; }
+    .figpair { display: grid; grid-template-columns: 1.36fr 1.89fr; gap: 16px; max-width: 620px; margin: 14px 0 10px; align-items: start; }
+    .figpair figure { border-radius: 6px; background: #fff; }
+    .figpair figure img { aspect-ratio: auto; object-fit: contain; }
+    .figpair figcaption { font-size: 12.5px; font-weight: 400; text-align: left; padding: 6px 8px; color: var(--muted); background: var(--card); }
+    .paper .note { color: var(--muted); font-size: 14px; }
+    @media (max-width: 760px) { .figpair { grid-template-columns: 1fr; max-width: 420px; } }
     .wip .tags { margin: 8px 0 0; }
     .wip .tags span { display: inline-block; color: var(--accent); font-size: 12px; }
     a.pdf { display: inline-block; margin-left: 6px; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 6px;
@@ -266,6 +272,27 @@
           <div class="tags"><span>UHS</span><span>Structural Model</span><span>Stata</span><span>Python</span></div></li>
         <li><strong>Effect of Retirement Delay on Labor Market Supply</strong><span>with <a href="https://qilinzhang97.github.io/">Qilin Zhang</a> and <a href="https://qiushi-hua.github.io/">Qiushi Hua</a></span></li>
       </ul>
+
+      <h3>Side Project</h3>
+      <article class="paper wp" id="makeup">
+        <h4>Lipstick, Layoffs, and Looks: Measuring Makeup with Computer Vision <a class="pdf" href="https://qilinzhang97.github.io/files/Makeup_Business_Cycles.pdf">Report (PDF)</a> <a class="pdf" href="https://github.com/yuchenzhu122/makeup-business-cycle">Code (GitHub)</a></h4>
+        <p class="coauthors">with <a href="https://qilinzhang97.github.io/">Qilin Zhang</a></p>
+        <div class="tags"><span>Computer Vision</span><span>Double ML</span><span>Random Forest</span><span>Gradient Boosting</span><span>Out-of-Sample Forecasting</span><span>Python</span><span>MediaPipe</span></div>
+        <div class="abs">
+          <p>Does the makeup on fashion magazine covers change when the economy turns? We built a computer-vision pipeline that measures lip, eyeshadow and blush colour, relative to each model’s own skin, on 494 US <em>Vogue</em> covers from 1976 to 2026. In months when unemployment rises, cover makeup is noticeably less colourful, most clearly for eyeshadow and also for lips. Overall makeup intensity does not change: the shift is less colour, not less makeup. The eyeshadow result holds in double machine learning (Lasso, random forest, boosting) with controls for photographer, editor era, cover star, fashion trends and macro conditions. One puzzle remains: the effect appears in the same month as the rise in unemployment, although covers are shot weeks to months ahead. Out of sample, economic data do not forecast cover colour, so covers move with the economy rather than ahead of it.</p>
+        </div>
+        <div class="figpair">
+          <figure>
+            <img src="assets/makeup_change_face.png" alt="Face diagram: in recessions eyeshadow colour falls 0.30 SD, lip saturation 0.20 SD and blush colour 0.16 SD relative to booms" loading="lazy">
+            <figcaption>What changes in a recession vs a boom: eyeshadow −0.30 SD, lips −0.20 SD, blush −0.16 SD.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/makeup_cycle_series.png" alt="Yearly makeup colour index and unemployment rise, 1976–2026: colour dips in 1990–92, 2008–10 and 2020" loading="lazy">
+            <figcaption>Makeup colour (red) dips with unemployment (blue, inverted) in 1990–92, 2008–10 and 2020.</figcaption>
+          </figure>
+        </div>
+        <p class="note">Preliminary results. Cover images are not shown or shared.</p>
+      </article>
 
       <h3>Research Experience</h3>
       <ul class="timeline">
